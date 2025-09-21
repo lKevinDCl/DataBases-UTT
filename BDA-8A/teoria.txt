@@ -1,0 +1,164 @@
+slect user,  from user
+
+**Crear usuario en MariaDB:
+
+    CREATE USER 'kdiego'@'localhost'  
+    CREATE USER 'kdiego'@'127.0.0.1'  
+    CREATE USER 'kdiego'@'::'           
+
+    CREATE USER 'kdiego'@'VSPACE'       --Puede tener solo accesos el dispositivo
+    CREATE USER 'kdiego'@'*'            --Permite conectarse desde cualquier parte del mundo
+
+    CREATE USER 'kdiego'@'172.16.5.230' --Es la IP de el dispositivo en la RED
+    CREATE USER 'kdiego'@'172.16.5.*'   --Permite conectarse desde la misma LAN
+
+    CREATE USER 'kdiego'@'172.16.*.*'  '
+
+    CREATE USER 'kdiego'@'localhost' INDENTIFIED BY 'KEVINDC'; --Le da un identificacdor diferente al usuario
+
+** Privilegios del usuario:
+
+    GRANT ALL PRIVILEGES ON *.* TO 'kdiego'@'localhost'
+
+    GRANT ALL PRIVILEGES ON metro_cdmx_kdc.lines;
+    GRANT ALL PRIVILEGES ON metro_cdmx_kdc.*;x
+
+    GRANT select, procedure, trigger PRIVILEGES ON mercado.precios 
+        TO 'cajero_ventas_kdiego'@'192.168.12.1' ;
+
+
+    GRANT ALL PRIVILEGESON  *.* 'kdiego'@'localhost';
+
+** 
+
+    FLUSH PRIVILEGIES 
+
+
+
+
+** Eliminar un usario de la BD:
+
+    DROP USER 'kdiego'@'localhost'      
+
+    
+show databases;
+show tables;
+describe table;
+select user from user;
+select user, host, password from user;
+
+craer un usuario en MariaDB:
+    -- CREATE USER 'kdiego'@'localhost'
+        --DROP USER 'kdiego'@'localhost'
+        --CREATE USER 'kdiego'@'localhost' IDENTIFIED BY  'Kevin'
+    
+    GRANT ALL PRIVILEGIES on *.* TO 'kdiego'@'localhost'
+    FLUSH PRIVILEGES
+
+    GRANT ALL PRIVILEGIES on metro_cdmx_kdc.lines
+    GRANT ALL PRIVILEGIES on metro_cdmx_kdc.*
+
+    GARNT select, procedure, trigger, PRIVILEGES ON mercado.precios
+
+    GARNT ALL PRIVILEGIES ON *.* TO 'cajero_venta_kdc'@'IP';
+
+llenado de nuestras tablas
+INSERT INTO tablas (a,b,c) values (A,B,C);
+
+INSERT INTO nombreTabla
+VALUES (A, B, C);
+
+UPDATE `table_name`
+SET column_name = "New value", column_name = "New VALUE", COLUMN_NAME = "New 
+value"
+WHERE 
+column_condition = "value_condition" AND 
+column_condition = "value_condition"
+OR column_condition = "value_condition"
+
+    select * from stations where id = 4;
+    select * from stations where name = "Tauga";
+    select * from stations limit 10;
+
+    DELETE FROM table name
+    WHERE column_condition = 'value_condition';
+
+    DELETE FROM 'table_name'  --Jamas hacer esto
+
+    CREATE TABLE alumnos (nombre varchar(50));
+
+
+INSERT INTO tablas (a,b,c) values (A,B,C);
+
+    INSERT INTO alumnos (nombre) VALUES 
+    ('Juan'),
+    ('Juan'),
+    ('Juan'),
+    ('Juan'),
+    ('Juan'),
+    ('Juan'),
+    ('Juan'),
+    ('Juan'),
+    ('Juan'),
+    ('Juan');
+    
+
+    DELETE FROM table name
+    WHERE column_condition = 'value_condition';
+
+
+    TRUNCATE TABLE stations;
+
+    SELECT COUNT (*) FROM stations;
+
+    SELECT COUNT (id) FROM stations; 
+
+    SELECT id from stations WHERE (name = 'Merced');
+
+    Para protegernos de un error, vamos a utilizar una expresion que se llama TRANSACTION
+    y nos permite realizar una serie de acciones y solo aplicarlas si llamamos a el metodo
+    COMMIT
+    o devolvernos si llamamos al emtodo ROLLBACK
+
+    
+
+
+
+-- Como funciona la Geolocaliczación:
+
+-- Consulta anidada
+
+SELECT st_distance_sphere(
+    (
+        SELECT location FROM locations
+        INNER JOIN stations
+        ON stations.id = locations.stations_id
+        WHERE stations.name = "Lazaro Cardenas"
+    ),
+    (
+        SELECT location FROM locations
+        INNER JOIN stations
+        ON stations.id = locations.stations_id
+        WHERE stations.name = "Chilpancingo"
+    ) 
+)/ 1000 AS Distancia
+
+
+
+
+-- Un procedimiento almacenado sirve para crear consultas frecuentes.
+-- Realizaremos una rutina para que haga dicha consulta.
+
+
+PREPARED STATMENTS
+--En un procedimiento almacenado también podemos tener consultas preparadas.
+--Esto nos permite tener una cadena de texto con codigo SQL que podremos ejecutar.
+
+
+
+// Procedimiento almacenados con 
+PREPARED STATMENTS = (
+    Es una caracteristica que permite ejecutar consultas sql de manera más eficiente
+    y segura, especialmente cuando se repiten con frecuencia o cuando se utlizan
+    paramentros variables.
+)
